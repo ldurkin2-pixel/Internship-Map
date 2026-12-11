@@ -178,3 +178,41 @@ const INTERNSHIPS = [
   { city: "Spokane, WA", company: "Wipfli", program: "Accounting Internship (Healthcare Audit)", majors: ["ACC"], url: "", contact: PORTAL },
   { city: "Spokane, WA", company: "Spokane Indians Baseball", program: "Seasonal Team Internships (Marketing, Promotions, Operations)", majors: ["MKT", "SALES", "SCM"], url: "", contact: "Spokane Indians front office, through the team's site on milb.com" },
 ];
+
+// ---------------------------------------------------------------------------
+// Pay estimates (added after user testing: a tester asked for pay so he could
+// compare similar internships). Hourly, in US dollars.
+//
+// Spokane figures come from the employers' own 2026 postings. Other employers
+// use a range for their type of firm, from the sources below. Actual pay
+// varies by office, role and class year, so these are estimates only.
+// ---------------------------------------------------------------------------
+const PAY_TYPES = {
+  bank:    { low: 50, high: 55, note: "Investment bank summer analysts: about $2,115/week reported (Superday 2026 guide), roughly $50–55/hr" },
+  big4:    { low: 24, high: 35, note: "Big 4 audit/tax interns: about $24–35/hr (PayScale 2026; Unanswered.io)" },
+  consult: { low: 30, high: 48, note: "Consulting interns: about $30–48/hr (Unanswered.io Big 4 comparison)" },
+  corp:    { low: 15, high: 32, note: "Corporate business interns: about $15–32/hr; national average $23.35/hr (PayScale 2026; NACE 2026)" },
+};
+
+const PAY_BY_COMPANY = {
+  "Goldman Sachs": "bank",
+  "JPMorgan Chase": "bank",
+  "Morgan Stanley": "bank",
+  "PwC": "big4",
+  "EY": "big4",
+  "Accenture": "consult",
+  "Bain & Company": "consult",
+  "Booz Allen Hamilton": "consult",
+  // Spokane: posted pay
+  "Avista": { low: 19.51, high: null, note: "From $19.51/hr for first-year students (2026 posting)" },
+  "Numerica Credit Union (Spokane Valley)": { low: 16.27, high: 24.40, note: "$16.27–24.40/hr (2026 posting)" },
+  "Eide Bailly": { low: 21, high: 31, note: "$21–31/hr (Spokane posting)" },
+  "Baker Tilly": { low: 25, high: null, note: "From $25/hr (Spokane posting)" },
+  "Spokane Indians Baseball": { low: 18, high: 18, note: "$18/hr (2026 posting)" },
+};
+
+for (const item of INTERNSHIPS) {
+  const p = PAY_BY_COMPANY[item.company] || "corp";
+  const pay = typeof p === "string" ? PAY_TYPES[p] : p;
+  item.pay = { ...pay, estimate: typeof p === "string" };
+}
