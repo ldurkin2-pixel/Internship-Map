@@ -4,272 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Internship Map</title>
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #1f2937;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      height: 100vh;
-    }
-
-    header {
-      padding: 0.75rem 1.25rem;
-      border-bottom: 1px solid #e5e7eb;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.25rem 1rem;
-    }
-    header h1 { margin: 0; font-size: 1.25rem; color: #1e3a8a; }
-    header p { margin: 0; font-size: 0.9rem; color: #6b7280; }
-
-    .filters {
-      padding: 0.6rem 1.25rem;
-      border-bottom: 1px solid #e5e7eb;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-      background: #f9fafb;
-    }
-    .filters .label { font-size: 0.85rem; font-weight: 600; margin-right: 0.25rem; }
-    .chip {
-      border: 1px solid #d1d5db;
-      background: #fff;
-      border-radius: 999px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: inherit;
-    }
-    .chip .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; }
-    .chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
-    .chip[aria-pressed="true"] .dot { background: #fff !important; }
-    .filters input {
-      margin-left: auto;
-      padding: 0.35rem 0.6rem;
-      border: 1px solid #d1d5db;
-      border-radius: 0.4rem;
-      font-size: 0.85rem;
-      min-width: 12rem;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      min-height: 0;
-    }
-    #map { min-height: 300px; }
-
-    aside {
-      border-left: 1px solid #e5e7eb;
-      overflow-y: auto;
-      padding: 1rem;
-      background: #fff;
-    }
-    aside h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-    .meta { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.75rem; }
-    .clear {
-      background: none; border: none; color: #1d4ed8; cursor: pointer;
-      padding: 0; font-size: 0.85rem; text-decoration: underline;
-    }
-
-    .card {
-      border: 1px solid #e5e7eb;
-      border-radius: 0.5rem;
-      padding: 0.75rem;
-      margin-bottom: 0.6rem;
-    }
-    .card h3 { margin: 0; font-size: 0.98rem; }
-    .card .city { font-size: 0.8rem; color: #6b7280; }
-    .card .program { font-size: 0.88rem; margin: 0.35rem 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.4rem 0; }
-    .tag {
-      font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 999px;
-      color: #fff;
-    }
-    .contact { font-size: 0.82rem; margin: 0.35rem 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; }
-    .links a { color: #1d4ed8; }
-
-    .note {
-      font-size: 0.78rem; color: #6b7280; border-top: 1px solid #e5e7eb;
-      padding-top: 0.75rem; margin-top: 1rem;
-    }
-
-    .city-marker {
-      background: #1e3a8a; color: #fff; border: 2px solid #fff;
-      border-radius: 50%; display: flex; align-items: center;
-      justify-content: center; font-weight: 700; font-size: 0.8rem;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    }
-    .city-marker.active { background: #c2410c; }
-
-    @media (max-width: 800px) {
-      body { height: auto; }
-      .layout { grid-template-columns: 1fr; }
-      #map { height: 55vh; }
-      aside { border-left: none; border-top: 1px solid #e5e7eb; }
-      .filters input { margin-left: 0; width: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header>
+<body class="home">
+  <main class="page">
     <h1>Business Internship Map</h1>
-    <p>Pick a major, then click a city to see employers and how to apply.</p>
-  </header>
+    <p class="sub">BMIS 235 · Final Project</p>
 
-  <div class="filters" id="filters">
-    <span class="label">Major:</span>
-    <input type="search" id="search" placeholder="Search company or program…" aria-label="Search">
-  </div>
+    <!-- THE PROBLEM: your three lines, word for word. Replace each gray line. -->
+    <section class="problem">
+      <h2>The problem</h2>
+      <p class="fill">Line 1 of your problem statement.</p>
+      <p class="fill">Line 2 of your problem statement.</p>
+      <p class="fill">Line 3 of your problem statement.</p>
+    </section>
 
-  <div class="layout">
-    <div id="map"></div>
-    <aside>
-      <h2 id="list-title">All cities</h2>
-      <div class="meta" id="list-meta"></div>
-      <div id="list"></div>
-      <p class="note">
-        These employers run recurring business internship programs. Specific
-        postings open and close each recruiting season (often August–October
-        for the following summer), so confirm details on the employer's site.
-        Most large companies only accept applications through their careers
-        portal or your school's Handshake.
+    <!-- THE SOLUTION: the tool. -->
+    <section>
+      <h2>The solution</h2>
+      <p>
+        An interactive map of business internship programs in major US cities
+        and Spokane. Filter by major, click a city, and see each employer's
+        program and how to apply.
       </p>
-    </aside>
-  </div>
+      <a class="button" href="map.html">Open the internship map</a>
+      <a class="button secondary" href="presentation.html">Presentation</a>
+    </section>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="data.js"></script>
-  <script>
-    const state = { majors: new Set(), city: null, query: "" };
+    <!-- DID IT WORK? Your own words. Replace each gray line. -->
+    <section>
+      <h2>Did it work?</h2>
+      <h3>How it was used, and by whom</h3>
+      <p class="fill">Who tried the map and what they used it for.</p>
+      <h3>Did it fix the problem? How do you know?</h3>
+      <p class="fill">What happened when they used it, and how you can tell it helped.</p>
+      <h3>What I changed after testing</h3>
+      <p class="fill">The change you made based on what you learned.</p>
+    </section>
+  </main>
 
-    // Major filter chips
-    const filtersEl = document.getElementById("filters");
-    const searchEl = document.getElementById("search");
-    const chips = {};
-    for (const [code, m] of Object.entries(MAJORS)) {
-      const b = document.createElement("button");
-      b.className = "chip";
-      b.setAttribute("aria-pressed", "false");
-      b.innerHTML = `<span class="dot" style="background:${m.color}"></span>${m.label}`;
-      b.onclick = () => {
-        state.majors.has(code) ? state.majors.delete(code) : state.majors.add(code);
-        render();
-      };
-      filtersEl.insertBefore(b, searchEl);
-      chips[code] = b;
-    }
-    searchEl.oninput = () => { state.query = searchEl.value.trim().toLowerCase(); render(); };
-
-    // Map
-    const map = L.map("map", { scrollWheelZoom: true }).setView([39.5, -98.5], 4);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
-
-    const markers = {};
-    for (const [city, coords] of Object.entries(CITIES)) {
-      const m = L.marker(coords).addTo(map);
-      m.bindTooltip(city);
-      m.on("click", () => {
-        state.city = state.city === city ? null : city;
-        render();
-      });
-      markers[city] = m;
-    }
-
-    function matches(item, ignoreCity) {
-      if (!ignoreCity && state.city && item.city !== state.city) return false;
-      if (state.majors.size && !item.majors.some(c => state.majors.has(c))) return false;
-      if (state.query) {
-        const hay = `${item.company} ${item.program} ${item.city}`.toLowerCase();
-        if (!hay.includes(state.query)) return false;
-      }
-      return true;
-    }
-
-    function esc(s) {
-      return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function jobSearchUrl(item) {
-      const kw = encodeURIComponent(`${item.company.replace(/\s*\(.*\)/, "")} intern`);
-      const loc = encodeURIComponent(item.city);
-      return `https://www.linkedin.com/jobs/search/?keywords=${kw}&location=${loc}`;
-    }
-
-    function linkify(text) {
-      return esc(text).replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
-    }
-
-    function render() {
-      // Chips
-      for (const [code, b] of Object.entries(chips)) {
-        const on = state.majors.has(code);
-        b.setAttribute("aria-pressed", String(on));
-        b.style.background = on ? MAJORS[code].color : "#fff";
-      }
-
-      // Markers: count per city under current major/search filters
-      for (const [city, m] of Object.entries(markers)) {
-        const n = INTERNSHIPS.filter(i => i.city === city && matches(i, true)).length;
-        const size = n ? 26 + Math.min(n, 6) * 2 : 18;
-        m.setIcon(L.divIcon({
-          className: "",
-          html: `<div class="city-marker${state.city === city ? " active" : ""}" style="width:${size}px;height:${size}px;opacity:${n ? 1 : 0.35}">${n || ""}</div>`,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2],
-        }));
-        m.setTooltipContent(`${city}: ${n} employer${n === 1 ? "" : "s"}`);
-      }
-
-      // List
-      const items = INTERNSHIPS.filter(i => matches(i, false));
-      document.getElementById("list-title").innerHTML = state.city
-        ? `${esc(state.city)} <button class="clear" id="all">show all cities</button>`
-        : "All cities";
-      const allBtn = document.getElementById("all");
-      if (allBtn) allBtn.onclick = () => { state.city = null; render(); };
-
-      const majorText = state.majors.size
-        ? [...state.majors].map(c => MAJORS[c].label).join(", ")
-        : "all majors";
-      document.getElementById("list-meta").textContent =
-        `${items.length} employer${items.length === 1 ? "" : "s"} · ${majorText}`;
-
-      document.getElementById("list").innerHTML = items.length ? items.map(i => `
-        <div class="card">
-          <h3>${esc(i.company)}</h3>
-          <div class="city">${esc(i.city)}</div>
-          <div class="program">${esc(i.program)}</div>
-          <div class="tags">${i.majors.map(c => `<span class="tag" style="background:${MAJORS[c].color}">${MAJORS[c].label}</span>`).join("")}</div>
-          <div class="contact"><strong>Contact:</strong> ${linkify(i.contact)}</div>
-          <div class="links">
-            ${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">Careers site</a>` : ""}
-            <a href="${jobSearchUrl(i)}" target="_blank" rel="noopener">Open internship postings</a>
-          </div>
-        </div>`).join("") : "<p>No employers match these filters.</p>";
-
-      if (state.city !== lastCity) {
-        if (state.city) map.flyTo(CITIES[state.city], 9, { duration: 0.6 });
-        else map.flyTo([39.5, -98.5], 4, { duration: 0.6 });
-        lastCity = state.city;
-      }
-    }
-    let lastCity = null;
-
-    render();
-  </script>
+  <footer class="site">
+    <p>Your Name</p>
+  </footer>
 </body>
 </html>

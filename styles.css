@@ -1,0 +1,111 @@
+/* Shared styles for the home page and presentation slides. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+  line-height: 1.6;
+}
+a { color: #1d4ed8; }
+
+/* Gray placeholder text: replace with your own words. */
+.fill { color: #9ca3af; font-style: italic; }
+
+/* ---------- Home page ---------- */
+.page { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 0; }
+.page h1 { font-size: 2rem; margin: 0 0 0.25rem; color: #1e3a8a; }
+.page .sub { color: #6b7280; margin: 0 0 2rem; }
+.page section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.page h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c2410c;
+  margin: 0 0 0.6rem;
+}
+.page h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+.page h3:first-of-type { margin-top: 0; }
+.problem p { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.button {
+  display: inline-block;
+  background: #1e40af;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+.button.secondary { background: #fff; color: #1e40af; border: 1px solid #1e40af; }
+footer.site {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+/* ---------- Slides ---------- */
+body.slide-body {
+  background: #111827;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.slide {
+  background: #fff;
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 9;
+  padding: 3rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.slide header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px solid #111827;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+.slide header h1 { margin: 0; font-size: 2.6rem; }
+.slide header .course { color: #6b7280; font-size: 1.1rem; }
+.slide .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; flex: 1; }
+.slide .point { border-left: 4px solid #c2410c; padding-left: 1rem; margin-bottom: 1.4rem; }
+.slide .point .label { color: #c2410c; font-weight: 700; font-size: 0.9rem; }
+.slide .point p { margin: 0.2rem 0 0; font-size: 1.3rem; line-height: 1.35; }
+.slide .cards { display: flex; flex-direction: column; gap: 1.25rem; }
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  flex: 1;
+}
+.card-link.solution { background: #c2410c; }
+.card-link.takeaways { background: #111827; }
+.card-link small { font-weight: 700; opacity: 0.85; }
+.card-link strong { display: block; font-size: 2rem; margin: 0.2rem 0; }
+.card-link span { opacity: 0.9; }
+.card-link:hover { filter: brightness(1.1); }
+.slide .back { margin-top: auto; padding-top: 1rem; font-size: 0.95rem; }
+
+@media (max-width: 800px) {
+  .slide { aspect-ratio: auto; padding: 1.5rem; }
+  .slide .cols { grid-template-columns: 1fr; }
+  .slide header h1 { font-size: 1.8rem; }
+}
+
+/* Keep the home page footer at the bottom of short pages. */
+body.home { min-height: 100vh; display: flex; flex-direction: column; }
+body.home .page { flex: 1; width: 100%; }
